@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traduire — Émolex</title>
+    <meta
+      name="description"
+      content="Un langage visuel à explorer, traduire et personnaliser."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Noto+Naskh+Arabic:wght@500;600&family=Outfit:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" />
+  </head>
+  <body>
+    <aside class="rail">
+      <b>Émolex</b>
+      <span>✳</span>
+    </aside>
+
+    <main>
+      <header class="mast">
+        <nav class="nav">
+          <a href="index.html" aria-current="page">Traduire</a>
+          <a href="dictionnaire.html">Dictionnaire</a>
+        </nav>
+        <h1>Émolex</h1>
+        <p>Un langage visuel à explorer, traduire et personnaliser.</p>
+      </header>
+
+      <section class="desk" aria-label="Traducteur">
+        <div class="source">
+          <label for="niss">Écrire en Émolex</label>
+          <textarea id="niss" rows="2" spellcheck="false">💯 👍</textarea>
+          <div class="samples" id="samples"></div>
+          <div class="moods" id="moods" role="radiogroup" aria-label="Humeur"></div>
+          <p class="hint" id="mood-hint"></p>
+        </div>
+
+        <div class="result">
+          <div class="result-bar">
+            <label for="target">Langue</label>
+            <select id="target">
+              <option value="fr">Français</option>
+              <option value="en" selected>English</option>
+              <option value="ar">العربية</option>
+            </select>
+            <button type="button" id="copy">Copier</button>
+          </div>
+          <p id="out" class="out" lang="en"></p>
+          <p id="unknown" class="unknown" hidden></p>
+        </div>
+      </section>
+
+      <section class="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">Comment lire</h2>
+        <ol>
+          <li>Un mot est un jeton. Les jetons se séparent par des espaces.</li>
+          <li>La plus longue suite connue gagne. <span class="niss">💯 👍</span> veut dire « I'm fine », pas « truly » puis « yes ».</li>
+          <li>Des lettres collées épellent un mot. <span id="hi-spell" class="niss"></span> se lit « hi », donc hello.</li>
+          <li>L'humeur ne change pas l'écriture. Elle change le sens. En registre contraire, la phrase veut dire l'inverse.</li>
+          <li>L'alphabet, les chiffres et les mots sont dans le <a href="dictionnaire.html">dictionnaire</a>.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="fiche-title">
+        <h2 id="fiche-title"><span class="niss">💯 👍</span> dans chaque humeur</h2>
+        <div class="table-wrap">
+          <table id="fiche"></table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+
