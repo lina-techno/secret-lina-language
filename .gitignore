@@ -18,3 +18,14 @@ venv/
 *.sqlite3
 *.pem
 *.key
+
+# Protection complémentaire
+*.p12
+*.pfx
+*credentials*.json
+secrets/
+private/
+coverage/
+.cache/
+test-results/
+playwright-report/
